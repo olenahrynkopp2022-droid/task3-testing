@@ -1,0 +1,47 @@
+name: Cross-platform tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:                       # 6 конфігурацій (пристроїв); браузери беруться з tests/config.py
+        device: [desktop-hd, desktop, tablet, iphone-se, iphone-12, pixel-5]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Download Plotly bundle (local copy is faster than CDN)
+        run: |
+          mkdir -p app/static/vendor
+          curl -fsSL -o app/static/vendor/plotly.min.js https://cdn.plot.ly/plotly-2.32.0.min.js
+
+      # Chrome, Firefox та Edge попередньо встановлені на ubuntu-latest;
+      # драйвери завантажує Selenium Manager. Тести працюють у headless-режимі.
+      - name: Run tests
+        run: |
+          mkdir -p reports
+          pytest --device ${{ matrix.device }} \
+                 --html=reports/report-${{ matrix.device }}.html --self-contained-html
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-${{ matrix.device }}
+          path: |
+            reports/
+            screenshots/
+            artifacts/
+            performance_report.json

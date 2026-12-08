@@ -1,0 +1,88 @@
+/* Адаптивна верстка RDF-сторінки.
+   Базово: десктоп — дві колонки (запит | граф), граф висотою 600px.
+   Breakpoint-и: <=1024px, <768px, <480px, landscape на низьких екранах. */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  color: #1d1d1f;
+  background: #fff;
+}
+header { padding: 1rem 1.5rem 0; }
+h1 { margin: 0 0 .25rem; font-size: 1.6rem; }
+h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
+.subtitle { margin: 0; color: #555; }
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  max-width: 100%;
+  padding: 1rem 1.5rem 2rem;
+}
+.query-panel, .graph-panel { min-width: 0; }  /* дозволяє вмісту стискатись у grid */
+
+label { display: block; margin-bottom: .25rem; font-weight: bold; }
+textarea {
+  width: 100%;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: .95rem;
+  padding: .5rem;
+  border: 1px solid #767676;
+  border-radius: 4px;
+  resize: vertical;
+}
+.buttons { display: flex; gap: .5rem; margin: .75rem 0; }
+button {
+  min-height: 44px;                /* зручна зона дотику (WCAG 2.5.5) */
+  padding: .5rem 1.1rem;
+  font-size: 1rem;
+  color: #fff;
+  background: #0b57d0;             /* контраст з білим ~6:1 */
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+button#reset-query { background: #4d4d4d; }
+button:focus-visible, textarea:focus-visible { outline: 3px solid #ff9800; outline-offset: 2px; }
+
+#status { min-height: 1.4em; margin: .25rem 0; color: #333; }
+.table-wrap { overflow-x: auto; max-width: 100%; }   /* таблиця прокручується всередині блоку */
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { border: 1px solid #ccc; padding: 4px 8px; text-align: left; word-break: break-word; }
+th { background: #f0f0f0; }
+
+#graph { width: 100%; height: 600px; }
+
+/* ---- планшети та малі ноутбуки ---- */
+@media (max-width: 1024px) {
+  .layout { gap: 1rem; padding: 1rem; }
+  #graph { height: 520px; }
+}
+
+/* ---- < 768px: одна колонка, форма запиту над графом ---- */
+@media (max-width: 767px) {
+  .layout { grid-template-columns: 1fr; }
+  .query-panel { order: 1; }
+  .graph-panel { order: 2; }
+  #graph { height: 420px; }
+}
+
+/* ---- < 480px: менший шрифт, кнопки на всю ширину ---- */
+@media (max-width: 479px) {
+  body { font-size: 14px; }
+  h1 { font-size: 1.3rem; }
+  header, .layout { padding-left: .75rem; padding-right: .75rem; }
+  .buttons { flex-direction: column; }
+  button { width: 100%; }
+  table { font-size: .8rem; }
+  #graph { height: 300px; }
+}
+
+/* ---- landscape на низьких екранах: графік зменшується по висоті ---- */
+@media (orientation: landscape) and (max-height: 500px) {
+  #graph { height: 60vh; min-height: 200px; }
+  header { padding-top: .5rem; }
+}

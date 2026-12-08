@@ -1,0 +1,121 @@
+{
+  "generated_at": "2026-12-08 16:44:55",
+  "results": [
+    {
+      "device": "desktop",
+      "browser": "chrome",
+      "viewport": "1366x768",
+      "horizontal_scroll": false,
+      "sparql_ms": 8.18,
+      "sparql_rows": 20,
+      "load_ms": 119.8,
+      "dcl_ms": 117,
+      "ttfb_ms": 6.2
+    },
+    {
+      "device": "desktop",
+      "browser": "edge",
+      "viewport": "1366x768",
+      "sparql_ms": 6.82,
+      "sparql_rows": 20,
+      "load_ms": 73.2,
+      "dcl_ms": 70.3,
+      "ttfb_ms": 5.9
+    },
+    {
+      "device": "desktop",
+      "browser": "firefox",
+      "viewport": "1366x768",
+      "sparql_ms": 10.61,
+      "sparql_rows": 20,
+      "load_ms": 799,
+      "dcl_ms": 796,
+      "ttfb_ms": 5
+    },
+    {
+      "device": "desktop-hd",
+      "browser": "chrome",
+      "viewport": "1920x1080",
+      "horizontal_scroll": false,
+      "sparql_ms": 140.22,
+      "sparql_rows": 20,
+      "load_ms": 68.1,
+      "dcl_ms": 67.2,
+      "ttfb_ms": 3.9
+    },
+    {
+      "device": "desktop-hd",
+      "browser": "edge",
+      "viewport": "1920x1080",
+      "sparql_ms": 6.98,
+      "sparql_rows": 20,
+      "load_ms": 128.4,
+      "dcl_ms": 121,
+      "ttfb_ms": 7.7
+    },
+    {
+      "device": "desktop-hd",
+      "browser": "firefox",
+      "viewport": "1920x1080",
+      "sparql_ms": 9.19,
+      "sparql_rows": 20,
+      "load_ms": 446,
+      "dcl_ms": 444,
+      "ttfb_ms": 4
+    },
+    {
+      "device": "iphone-12",
+      "browser": "mobile",
+      "viewport": "390x844",
+      "horizontal_scroll": false,
+      "sparql_ms": 5.37,
+      "sparql_rows": 20,
+      "load_ms": 64.9,
+      "dcl_ms": 62.6,
+      "ttfb_ms": 4.1
+    },
+    {
+      "device": "iphone-se",
+      "browser": "mobile",
+      "viewport": "375x667",
+      "horizontal_scroll": false,
+      "sparql_ms": 9.94,
+      "sparql_rows": 20,
+      "load_ms": 78.9,
+      "dcl_ms": 76.7,
+      "ttfb_ms": 4.7
+    },
+    {
+      "device": "pixel-5",
+      "browser": "mobile",
+      "viewport": "393x851",
+      "horizontal_scroll": false,
+      "sparql_ms": 6.16,
+      "sparql_rows": 20,
+      "load_ms": 63.7,
+      "dcl_ms": 62.3,
+      "ttfb_ms": 3.4
+    },
+    {
+      "device": "tablet",
+      "browser": "chrome",
+      "viewport": "768x1024",
+      "horizontal_scroll": false,
+      "sparql_ms": 8.59,
+      "sparql_rows": 20,
+      "load_ms": 63.6,
+      "dcl_ms": 62.5,
+      "ttfb_ms": 5.2
+    },
+    {
+      "device": "tablet",
+      "browser": "mobile",
+      "viewport": "768x1024",
+      "sparql_ms": 6.53,
+      "sparql_rows": 20,
+      "load_ms": 69,
+      "dcl_ms": 67.2,
+      "ttfb_ms": 4
+    }
+  ]
+}

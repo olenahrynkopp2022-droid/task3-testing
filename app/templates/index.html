@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RDF-граф САПР МЕМС</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ plotly_src }}" defer></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body>
+  <header>
+    <h1>RDF-граф каталогу МЕМС</h1>
+    <p class="subtitle">Тріплетів у графі: <span id="triples-count">{{ triples }}</span></p>
+  </header>
+  <main class="layout" id="layout">
+    <section class="query-panel" id="query-panel" aria-labelledby="query-title">
+      <h2 id="query-title">SPARQL-запит</h2>
+      <form id="query-form">
+        <label for="sparql-input">Текст запиту</label>
+        <textarea id="sparql-input" name="query" rows="5">{{ default_query }}</textarea>
+        <div class="buttons">
+          <button type="submit" id="run-query">Виконати запит</button>
+          <button type="button" id="reset-query">Скинути</button>
+        </div>
+      </form>
+      <p id="status" role="status" aria-live="polite"></p>
+      <div class="table-wrap">
+        <table id="results" aria-label="Результати SPARQL-запиту">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="graph-panel" aria-labelledby="graph-title">
+      <h2 id="graph-title">Граф</h2>
+      <div id="graph" role="img" aria-label="Візуалізація RDF-графа каталогу МЕМС"></div>
+    </section>
+  </main>
+</body>
+</html>
